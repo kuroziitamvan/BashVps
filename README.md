@@ -1,20 +1,23 @@
-# KUROZI VPS Terminal
+# KUROZI VPS Terminal V4
 
-Installer tema Bash global untuk VPS Ubuntu dan Debian.
+Dashboard Bash global untuk VPS Ubuntu dan Debian.
 
-## Fitur
-- Dashboard otomatis saat membuka sesi Bash interaktif.
-- Logo KUROZI dengan warna cyan, hijau, dan ungu.
-- Informasi hostname, OS, kernel, jumlah CPU, load, IP, dan uptime.
-- Bar penggunaan RAM dan informasi disk.
-- Prompt terminal dua baris.
-- Alias praktis: `sysinfo`, `ram`, `disk`, `ports`, `myip`, dan `processes`.
-- Tidak mengubah konfigurasi SSH atau layanan VPS.
-- Tidak menjalankan perintah update atau upgrade otomatis.
+## Tampilan dan fitur
 
-## Instalasi otomatis
+- Dashboard otomatis saat membuka Bash interaktif.
+- Logo KUROZI dengan tema cyan, biru, ungu, dan hijau.
+- Panel informasi host, OS, kernel, CPU, arsitektur, virtualisasi, IP, uptime, dan load average.
+- Monitor RAM dengan progress bar, disk, dan swap.
+- Prompt dua baris dengan warna.
+- Shortcut untuk system info, RAM, disk, port, IP, dan proses.
+- Perintah `kurozi` untuk refresh dashboard.
+- Perintah `kurozi-help` untuk melihat shortcut.
 
-Jalankan di VPS Ubuntu/Debian:
+Installer tidak mengganti Bash, mengubah SSH, memasang paket tambahan, atau menjalankan upgrade sistem.
+
+## Install
+
+Jalankan di Ubuntu/Debian:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/kuroziitamvan/BashVps/main/install.sh | sudo bash
@@ -26,13 +29,28 @@ Jika sudah login sebagai root:
 curl -fsSL https://raw.githubusercontent.com/kuroziitamvan/BashVps/main/install.sh | bash
 ```
 
-Keluar dari SSH, lalu login kembali untuk melihat dashboard.
+Keluar dari SSH lalu login kembali.
+
+## Shortcut
+
+| Perintah | Fungsi |
+|---|---|
+| `kurozi` | Refresh dashboard |
+| `kurozi-help` | Daftar shortcut |
+| `sysinfo` | Info sistem |
+| `ram` | Penggunaan RAM |
+| `disk` | Penggunaan disk |
+| `ports` | Port yang listen |
+| `myip` | IP server |
+| `processes` | Proses dengan penggunaan CPU tertinggi |
 
 ## File yang dipasang
 
-- `/etc/bash_custom` menyimpan tema dan alias.
-- `/etc/profile.d/00-kurozi.sh` mengaktifkan tema untuk login Bash.
-- `/etc/bash.bashrc` mengaktifkan tema untuk shell Bash interaktif non-login.
+- `/etc/bash_custom`
+- `/etc/profile.d/00-kurozi.sh`
+- Satu blok pemanggil di `/etc/bash.bashrc`
+
+Tema hanya berjalan pada Bash interaktif. Shell lain tidak diubah.
 
 ## Uninstall
 
@@ -42,5 +60,3 @@ Jalankan sebagai root:
 rm -f /etc/bash_custom /etc/profile.d/00-kurozi.sh
 sed -i '/# KUROZI GLOBAL BASH THEME/,+3d' /etc/bash.bashrc
 ```
-
-Tema hanya berlaku untuk Bash interaktif. Shell lain seperti Zsh tidak diubah.
